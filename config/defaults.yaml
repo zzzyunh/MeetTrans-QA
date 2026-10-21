@@ -1,0 +1,56 @@
+utterance:
+  silence_gap_ms: 900
+  max_chars: 500
+  max_duration_ms: 15000
+question_detection:
+  enabled: true
+  rule_accept_threshold: 0.8
+  rule_reject_threshold: 0.25
+  llm_fallback_enabled: false
+conversation:
+  max_turns: 8
+answer:
+  enabled: true
+  language: en
+  target_length: concise
+  max_tokens: 512
+  max_context_tokens: 6000
+context:
+  persona: "Answer as the user. Prefer concise, technically accurate spoken explanations."
+  session: ""
+llm:
+  base_url: https://api.deepseek.com/v1
+  api_key_env: DEEPSEEK_API_KEY
+  answer_model: deepseek-flash
+  classifier_model: deepseek-flash
+  timeout_seconds: 30
+  retries: 2
+  thinking_style: auto
+rag:
+  enabled: true
+  chunk_size: 700
+  chunk_overlap: 120
+  top_k: 5
+  vector_weight: 0.75
+  keyword_weight: 0.25
+  min_relevance_score: 0.35
+embedding:
+  provider: local
+  model: intfloat/multilingual-e5-small
+  # Prefer CUDA when available; cpu/cuda can also be selected explicitly.
+  device: auto
+storage:
+  database: data/app.db
+meeting:
+  live_interval_seconds: 30
+  speaker_wait_seconds: 20
+  summary_input_bytes: 14000
+  summary_max_tokens: 2000
+diarization:
+  enabled: true
+  backend: campplus
+  device: auto
+  max_speakers: 8
+  similarity_threshold: 0.5
+  ambiguity_margin: 0.06
+  window_change_threshold: 0.25

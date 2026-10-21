@@ -1,0 +1,50 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.venv/
+.pip-cache/
+.uv-cache/
+.tmp/
+models/
+logs/
+transcripts/
+user_settings.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Distribution
+dist/
+build/
+release/
+*.egg-info/
+
+# Copilot local state
+.env
+data/
+copilot_settings.yaml
+.baseline/
+baseline.zip
+.ruff_cache/
+
+# Secrets and personal exports
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.db-wal
+*.db-shm
+exports/
+credentials*.json
